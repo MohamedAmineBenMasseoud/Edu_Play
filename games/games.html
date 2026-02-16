@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPlay — Jeux Écologiques</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./games.css" />
+</head>
+
+<body>
+  <!-- Background layers -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <a href="../page2/page2.html" class="back-btn" aria-label="Retour">
+    <img src="../assets/images/a_Cute_back_arrow_icon__1.png" alt="Retour">
+  </a>
+  
+  <main class="page">
+    <!-- HERO -->
+    <header class="hero">
+      <h1 class="hero__title">
+        Jeux Écologiques ! <span class="hero__accent">🌍</span>
+      </h1>
+
+      <p class="hero__subtitle">
+        Amuse-toi tout en apprenant à protéger la planète ! <span class="hero__seed">🌱</span>
+      </p>
+
+      <div class="hero__actions" role="group" aria-label="Actions principales">
+        <div class="points" role="status" aria-live="polite">
+          <span class="points__icon">🏆</span>
+          <span class="points__text"><strong id="pointsValue">0</strong> Points</span>
+          <span class="points__star">⭐</span>
+        </div>
+
+        <button class="btn btn--collab" id="collabBtn" type="button">
+          👥 Mode Collaboratif
+        </button>
+      </div>
+    </header>
+
+    <!-- GAMES GRID -->
+    <section class="grid" aria-label="Jeux disponibles">
+      <!-- Card: Tri -->
+      <article class="card card--green" data-game="tri">
+        <div class="card__icon">
+          <img src="../assets/images/Icône – Tri des Déchets.png" alt="Icône Tri des déchets">
+        </div>
+
+        <h2 class="card__title">Tri des Déchets</h2>
+        <p class="card__desc">Trie les déchets dans les bonnes poubelles !</p>
+
+        <button class="btn btn--how" type="button" data-how="tri">📋 Comment jouer</button>
+
+        <div class="levels" role="group" aria-label="Choisir une difficulté">
+          <button class="level level--easy" type="button" data-pts="10" aria-label="Facile +10 points">😊 Facile <span>+10 pts</span></button>
+          <button class="level level--medium" type="button" data-pts="20" aria-label="Moyen +20 points">😎 Moyen <span>+20 pts</span></button>
+          <button class="level level--hard" type="button" data-pts="30" aria-label="Difficile +30 points">🔥 Difficile <span>+30 pts</span></button>
+        </div>
+
+        <button class="btn btn--play" type="button" data-play="tri">Jouer ! 🎯</button>
+      </article>
+
+      <!-- Card: Mémoire -->
+      <article class="card card--purple" data-game="memoire">
+        <div class="card__icon">
+          <img src="../assets/images/Icône – Mémoire Écolo.jpeg" alt="Icône Mémoire écolo">
+        </div>
+
+        <h2 class="card__title">Mémoire Écolo</h2>
+        <p class="card__desc">Trouve les paires d’animaux et de plantes !</p>
+
+        <button class="btn btn--how" type="button" data-how="memoire">📋 Comment jouer</button>
+
+        <div class="levels" role="group" aria-label="Choisir une difficulté">
+          <button class="level level--easy" type="button" data-pts="15">😊 Facile <span>+15 pts</span></button>
+          <button class="level level--medium" type="button" data-pts="25">😎 Moyen <span>+25 pts</span></button>
+          <button class="level level--hard" type="button" data-pts="40">🔥 Difficile <span>+40 pts</span></button>
+        </div>
+
+        <button class="btn btn--play" type="button" data-play="memoire">Jouer ! 🎯</button>
+      </article>
+
+      <!-- Card: Vrai/Faux -->
+      <article class="card card--blue" data-game="vrai-faux">
+        <div class="card__icon">
+          <img src="../assets/images/Icône – Vrai ou Faux.png" alt="Icône Vrai ou Faux">
+        </div>
+
+        <h2 class="card__title">Vrai ou Faux</h2>
+        <p class="card__desc">Teste tes connaissances écologiques !</p>
+
+        <button class="btn btn--how" type="button" data-how="vrai-faux">📋 Comment jouer</button>
+
+        <div class="levels" role="group" aria-label="Choisir une difficulté">
+          <button class="level level--easy" type="button" data-pts="10">😊 Facile <span>+10 pts</span></button>
+          <button class="level level--medium" type="button" data-pts="20">😎 Moyen <span>+20 pts</span></button>
+          <button class="level level--hard" type="button" data-pts="35">🔥 Difficile <span>+35 pts</span></button>
+        </div>
+
+        <button class="btn btn--play" type="button" data-play="vrai-faux">Jouer ! 🎯</button>
+      </article>
+
+      <!-- Card: Clique rapide -->
+      <article class="card card--orange" data-game="clique-rapide">
+        <div class="card__icon">
+          <img src="../assets/images/Icône – Clique Rapide.png" alt="Icône Clique rapide">
+        </div>
+
+        <h2 class="card__title">Clique Rapide</h2>
+        <p class="card__desc">Clique sur les bonnes actions écologiques !</p>
+
+        <button class="btn btn--how" type="button" data-how="clique-rapide">📋 Comment jouer</button>
+
+        <div class="levels" role="group" aria-label="Choisir une difficulté">
+          <button class="level level--easy" type="button" data-pts="12">😊 Facile <span>+12 pts</span></button>
+          <button class="level level--medium" type="button" data-pts="22">😎 Moyen <span>+22 pts</span></button>
+          <button class="level level--hard" type="button" data-pts="35">🔥 Difficile <span>+35 pts</span></button>
+        </div>
+
+        <button class="btn btn--play" type="button" data-play="clique-rapide">Jouer ! 🎯</button>
+      </article>
+
+      <!-- Card: Puzzle -->
+      <article class="card card--pink" data-game="puzzle-nature">
+        <div class="card__icon">
+          <img src="../assets/images/Icône – Puzzle Nature.png" alt="Icône Puzzle nature">
+        </div>
+
+        <h2 class="card__title">Puzzle Nature</h2>
+        <p class="card__desc">Reconstitue les images de la nature !</p>
+
+        <button class="btn btn--how" type="button" data-how="puzzle-nature">📋 Comment jouer</button>
+
+        <div class="levels" role="group" aria-label="Choisir une difficulté">
+          <button class="level level--easy" type="button" data-pts="15">😊 Facile <span>+15 pts</span></button>
+          <button class="level level--medium" type="button" data-pts="25">😎 Moyen <span>+25 pts</span></button>
+          <button class="level level--hard" type="button" data-pts="40">🔥 Difficile <span>+40 pts</span></button>
+        </div>
+
+        <button class="btn btn--play" type="button" data-play="puzzle-nature">Jouer ! 🎯</button>
+      </article>
+
+      <!-- Card: Eau -->
+      <article class="card card--cyan" data-game="economie-eau">
+        <div class="card__icon">
+          <img src="../assets/images/Icône – Économise l’eau.png" alt="Icône Économise l’eau">
+        </div>
+
+        <h2 class="card__title">Économise l’eau</h2>
+        <p class="card__desc">Ferme les robinets qui gaspillent l’eau !</p>
+
+        <button class="btn btn--how" type="button" data-how="economie-eau">📋 Comment jouer</button>
+
+        <div class="levels" role="group" aria-label="Choisir une difficulté">
+          <button class="level level--easy" type="button" data-pts="10">😊 Facile <span>+10 pts</span></button>
+          <button class="level level--medium" type="button" data-pts="18">😎 Moyen <span>+18 pts</span></button>
+          <button class="level level--hard" type="button" data-pts="30">🔥 Difficile <span>+30 pts</span></button>
+        </div>
+
+        <button class="btn btn--play" type="button" data-play="economie-eau">Jouer ! 🎯</button>
+      </article>
+    </section>
+
+    <!-- TIP -->
+    <section class="tip" aria-label="Astuce">
+      <h3 class="tip__title">💡 Astuce du Champion !</h3>
+      <p class="tip__text">
+        Plus le niveau est difficile, plus tu gagnes de points !<br>
+        Choisis bien ton niveau et amuse-toi bien ! 🌟
+      </p>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__top">
+        <h3 id="modalTitle">Comment jouer</h3>
+        <button class="modal__close" id="closeModal" type="button" aria-label="Fermer">✖</button>
+      </div>
+
+      <div class="modal__body" id="modalBody"></div>
+
+      <div class="modal__actions">
+        <button class="btn btn--ok" id="okModal" type="button">OK 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./games.js"></script>
+</body>
+</html>

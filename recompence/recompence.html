@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduPlay — Récompenses</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="recompence.css" />
+</head>
+
+<body>
+  <!-- Clouds -->
+  <div class="bgClouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- Décors (images à générer) -->
+  <div class="bgDecors" aria-hidden="true">
+    <img class="decor d1" style="--rot:-12deg" src="images/decor-gift.png" alt="">
+    <img class="decor d2" style="--rot:10deg" src="images/decor-star.png" alt="">
+    <img class="decor d3" style="--rot:14deg" src="images/decor-confetti.png" alt="">
+    <img class="decor d4" style="--rot:-8deg" src="images/decor-trophy.png" alt="">
+    <img class="decor d5" style="--rot:6deg" src="images/decor-sparkle.png" alt="">
+    <img class="decor d6" style="--rot:-8deg" src="images/decor-gem.png" alt="">
+  </div>
+
+  <div class="page">
+
+<a href="../page2/page2.html" class="back-btn" aria-label="Retour">
+    <img src="../assets/images/a_Cute_back_arrow_icon__1.png" alt="Retour">
+  </a>
+    <!-- HERO -->
+    <section class="hero glass">
+      <div class="heroHead">
+        <div class="heroTitle">
+          <h1>🎁 Mes Récompenses !</h1>
+          <p>Échange tes points contre des récompenses magiques ✨</p>
+        </div>
+
+        <div class="heroRight">
+          <button class="chip active" type="button" data-filter="all">Tout</button>
+          <button class="chip" type="button" data-filter="kids">Fun</button>
+          <button class="chip" type="button" data-filter="out">Sorties</button>
+          <button class="chip" type="button" data-filter="special">Spécial</button>
+        </div>
+      </div>
+
+      <div class="heroGrid">
+        <!-- Points card -->
+        <div class="pointsCard glass">
+          <div class="pointsInner">
+            <div class="pointsTop">
+              <span class="tag">⭐ MES POINTS</span>
+              <div class="pointsValue" aria-live="polite">
+                <span class="star">⭐</span>
+                <span id="pointsValue">0</span>
+                <span class="star">⭐</span>
+              </div>
+            </div>
+
+            <div class="levelBox">
+              <div class="levelRow">
+                <strong id="levelName">🌱 Apprenti Vert</strong>
+                <span class="small" id="levelMeta">0 / 100</span>
+              </div>
+              <div class="levelBar" aria-label="Progression niveau">
+                <div class="levelFill" id="levelFill" style="width:0%"></div>
+                <div class="levelGlow"></div>
+              </div>
+              <div class="levelHint" id="levelHint">Encore <b>100</b> pts pour le niveau suivant !</div>
+            </div>
+
+            <div class="dailyQuest">
+              <div class="dqLeft">
+                <div class="dqIcon">🎯</div>
+                <div>
+                  <div class="dqTitle">Objectif du jour</div>
+                  <div class="dqText" id="dqText">Joue à 2 jeux</div>
+                </div>
+              </div>
+              <button class="btn pink" id="dqClaimBtn" type="button">+20 pts</button>
+            </div>
+
+            <div class="testRow">
+              <button class="btn ghost" id="addPointsBtn" type="button">+10 pts (test)</button>
+              <button class="btn ghost" id="resetPointsBtn" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mystery box -->
+        <div class="mysteryCard glass">
+          <div class="mysteryInner">
+            <div class="mysteryHead">
+              <div class="mysteryIcon">🎁</div>
+              <div>
+                <h2>Boîte Mystère</h2>
+                <p>Une surprise aléatoire !</p>
+              </div>
+            </div>
+
+            <div class="mysteryMeta">
+              <span>Coût</span>
+              <strong><span id="mysteryCost">80</span> pts</strong>
+            </div>
+
+            <button class="btn primary" id="openMysteryBtn" type="button">Ouvrir 🎉</button>
+            <div class="mysteryNote small">Astuce : une nouvelle surprise chaque jour !</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID REWARDS -->
+    <section class="sectionHead">
+      <h3>🏆 Récompenses disponibles</h3>
+      <div class="small">Clique sur “i” pour voir le détail.</div>
+    </section>
+
+    <section class="grid" id="rewardsGrid">
+
+      <article class="reward glass" data-tag="kids" data-cost="50"
+        data-title="Ticket de Cinéma"
+        data-desc="Va voir un film de ton choix au cinéma !"
+        data-img="images/reward-cinema.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-cinema.png" alt="Ticket de Cinéma">
+          </div>
+          <span class="costPill">⭐ <b>50</b> pts</span>
+        </div>
+        <h4>Ticket de Cinéma</h4>
+        <p>Va voir un film de ton choix au cinéma !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+      <article class="reward glass" data-tag="kids" data-cost="100"
+        data-title="Bon d’Achat Jeux"
+        data-desc="Choisis un jeu ou jouet dans ton magasin préféré !"
+        data-img="images/reward-giftcard.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-giftcard.png" alt="Bon d’Achat Jeux">
+          </div>
+          <span class="costPill">⭐ <b>100</b> pts</span>
+        </div>
+        <h4>Bon d’Achat Jeux</h4>
+        <p>Choisis un jeu ou jouet dans ton magasin préféré !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+      <article class="reward glass" data-tag="kids" data-cost="30"
+        data-title="Glace Géante"
+        data-desc="Une super glace avec plein de parfums !"
+        data-img="images/reward-icecream.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-icecream.png" alt="Glace Géante">
+          </div>
+          <span class="costPill">⭐ <b>30</b> pts</span>
+        </div>
+        <h4>Glace Géante</h4>
+        <p>Une super glace avec plein de parfums !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+      <article class="reward glass" data-tag="kids" data-cost="150"
+        data-title="Nouveau Livre"
+        data-desc="Achète un livre passionnant de ton choix !"
+        data-img="images/reward-book.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-book.png" alt="Nouveau Livre">
+          </div>
+          <span class="costPill">⭐ <b>150</b> pts</span>
+        </div>
+        <h4>Nouveau Livre</h4>
+        <p>Achète un livre passionnant de ton choix !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+      <article class="reward glass" data-tag="out" data-cost="200"
+        data-title="Sortie au Parc"
+        data-desc="Une journée amusante au parc d’attractions !"
+        data-img="images/reward-park.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-park.png" alt="Sortie au Parc">
+          </div>
+          <span class="costPill">⭐ <b>200</b> pts</span>
+        </div>
+        <h4>Sortie au Parc</h4>
+        <p>Une journée amusante au parc d’attractions !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+      <article class="reward glass" data-tag="special" data-cost="300"
+        data-title="Fête Spéciale"
+        data-desc="Organise une fête avec tes amis !"
+        data-img="images/reward-party.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-party.png" alt="Fête Spéciale">
+          </div>
+          <span class="costPill">⭐ <b>300</b> pts</span>
+        </div>
+        <h4>Fête Spéciale</h4>
+        <p>Organise une fête avec tes amis !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+      <article class="reward glass" data-tag="special" data-cost="400"
+        data-title="Cadeau Surprise"
+        data-desc="Un cadeau spécial choisi avec amour !"
+        data-img="images/reward-surprise.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-surprise.png" alt="Cadeau Surprise">
+          </div>
+          <span class="costPill">⭐ <b>400</b> pts</span>
+        </div>
+        <h4>Cadeau Surprise</h4>
+        <p>Un cadeau spécial choisi avec amour !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+      <article class="reward glass" data-tag="special" data-cost="500"
+        data-title="Couronne du Champion"
+        data-desc="Tu es le roi ou la reine de la journée !"
+        data-img="images/reward-crown.png">
+        <div class="rewardTop">
+          <div class="rewardIcon">
+            <img src="images/reward-crown.png" alt="Couronne du Champion">
+          </div>
+          <span class="costPill">⭐ <b>500</b> pts</span>
+        </div>
+        <h4>Couronne du Champion</h4>
+        <p>Tu es le roi ou la reine de la journée !</p>
+        <div class="miniBar"><div class="miniFill" data-miniFill></div></div>
+        <div class="rewardActions">
+          <button class="exchange" type="button" data-exchange>Échanger</button>
+          <button class="details" type="button" data-details>i</button>
+        </div>
+        <div class="lockOverlay">
+          <div class="lockBubble">🔒 Encore <b data-left></b> pts</div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- BADGES -->
+    <section class="badges glass">
+      <h3 class="badgesTitle">🌟 Mes Badges</h3>
+      <div class="small">Débloque des badges en jouant !</div>
+
+      <div class="badgeGrid" id="badgeGrid">
+        <div class="badgeItem"><div class="badgeIcon">♻️</div><div class="name">Maître du tri</div></div>
+        <div class="badgeItem"><div class="badgeIcon">💧</div><div class="name">Gardien de l’eau</div></div>
+        <div class="badgeItem"><div class="badgeIcon">🌳</div><div class="name">Protecteur des arbres</div></div>
+        <div class="badgeItem locked"><div class="badgeIcon">⚡</div><div class="name">Éclair écolo</div></div>
+        <div class="badgeItem locked"><div class="badgeIcon">🧩</div><div class="name">As du puzzle</div></div>
+        <div class="badgeItem locked"><div class="badgeIcon">👑</div><div class="name">Champion</div></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ Action réussie !</div>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <button class="closeX" id="closeModal" type="button">✕</button>
+      <h3 id="modalTitle">Titre</h3>
+      <p id="modalDesc">Description</p>
+      <div class="modalActions">
+        <button class="btn ghost" id="modalCancel" type="button">Fermer</button>
+        <button class="btn primary" id="modalExchange" type="button">Échanger</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="recompence.js"></script>
+</body>
+</html>

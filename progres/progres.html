@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduPlay — Progrès</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="progres.css" />
+</head>
+
+<body>
+  <!-- Clouds -->
+  <div class="bgClouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- Décors (images à générer) -->
+  <div class="bgDecors" aria-hidden="true">
+    <img class="decor d1" style="--rot:-10deg" src="images/decor-chart.png" alt="">
+    <img class="decor d2" style="--rot:12deg" src="images/decor-star.png" alt="">
+    <img class="decor d3" style="--rot:8deg"  src="images/decor-sparkle.png" alt="">
+    <img class="decor d4" style="--rot:-8deg" src="images/decor-leaf.png" alt="">
+    <img class="decor d5" style="--rot:6deg"  src="images/decor-medal.png" alt="">
+  </div>
+
+  <div class="page">
+
+  <a href="../page2/page2.html" class="back-btn" aria-label="Retour">
+    <img src="../assets/images/a_Cute_back_arrow_icon__1.png" alt="Retour">
+  </a>
+
+    <!-- HERO -->
+    <header class="hero glass">
+      <div class="heroLeft">
+        <h1>📈 Mes Progrès</h1>
+        <p>Regarde comme tu deviens fort(e) ! ✨</p>
+      </div>
+
+      <div class="heroRight">
+        <div class="pill">
+          ⭐ <b id="pointsValue">0</b> pts
+        </div>
+        <div class="pill">
+          🔥 <b id="streakValue">0</b> jours
+        </div>
+        <div class="pill">
+          🧠 <b id="totalValue">0</b> jeux
+        </div>
+      </div>
+    </header>
+
+    <!-- ROW 1 -->
+    <section class="row">
+      <!-- Niveau -->
+      <div class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">🏆</div>
+          <div>
+            <h2>Niveau</h2>
+            <p>Ta progression vers le prochain niveau</p>
+          </div>
+        </div>
+
+        <div class="levelBox">
+          <div class="levelTop">
+            <strong id="levelName">🌱 Apprenti</strong>
+            <span class="small" id="levelMeta">0 / 100</span>
+          </div>
+
+          <div class="bar">
+            <div class="fill" id="levelFill" style="width:0%"></div>
+            <div class="glow"></div>
+          </div>
+
+          <div class="hint" id="levelHint">Encore <b>100</b> pts pour le niveau suivant !</div>
+        </div>
+
+        <div class="miniStats">
+          <div class="mini">
+            <span>✅</span>
+            <div>
+              <div class="miniTitle">Activités</div>
+              <div class="miniValue" id="doneActivities">0</div>
+            </div>
+          </div>
+          <div class="mini">
+            <span>🎮</span>
+            <div>
+              <div class="miniTitle">Jeux</div>
+              <div class="miniValue" id="doneGames">0</div>
+            </div>
+          </div>
+          <div class="mini">
+            <span>🏅</span>
+            <div>
+              <div class="miniTitle">Badges</div>
+              <div class="miniValue" id="doneBadges">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Semaine -->
+      <div class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">📅</div>
+          <div>
+            <h2>Ma semaine</h2>
+            <p>Chaque jour, gagne une étoile !</p>
+          </div>
+        </div>
+
+        <div class="weekGrid" id="weekGrid">
+          <!-- inject JS -->
+        </div>
+
+        <button class="btn primary" id="markTodayBtn" type="button">⭐ J’ai joué aujourd’hui</button>
+        <div class="smallNote">Astuce : joue un peu chaque jour pour garder ta flamme 🔥</div>
+      </div>
+    </section>
+
+    <!-- ROW 2 -->
+    <section class="row">
+      <!-- Objectifs -->
+      <div class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">🎯</div>
+          <div>
+            <h2>Mes objectifs</h2>
+            <p>Des petits défis faciles et fun</p>
+          </div>
+        </div>
+
+        <div class="goals" id="goals">
+          <!-- inject JS -->
+        </div>
+
+        <button class="btn ghost" id="resetGoalsBtn" type="button">🔄 Reset objectifs (test)</button>
+      </div>
+
+      <!-- Badges -->
+      <div class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">🌟</div>
+          <div>
+            <h2>Badges</h2>
+            <p>Collectionne des badges !</p>
+          </div>
+        </div>
+
+        <div class="badgeGrid" id="badgeGrid">
+          <!-- inject JS -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ OK</div>
+
+  <script src="progres.js"></script>
+</body>
+</html>

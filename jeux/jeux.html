@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduPlay — Jeux</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="jeux.css" />
+</head>
+
+<body>
+  <!-- Clouds -->
+  <div class="bgClouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- Décors (images à générer) -->
+  <div class="bgDecors" aria-hidden="true">
+    <img class="decor d1" style="--rot:-10deg" src="images/decor-controller.png" alt="">
+    <img class="decor d2" style="--rot:12deg" src="images/decor-star.png" alt="">
+    <img class="decor d3" style="--rot:8deg"  src="images/decor-sparkle.png" alt="">
+    <img class="decor d4" style="--rot:-8deg" src="images/decor-book.png" alt="">
+    <img class="decor d5" style="--rot:6deg"  src="images/decor-planet.png" alt="">
+  </div>
+
+  <div class="page">
+
+
+  <a href="../page2/page2.html" class="back-btn" aria-label="Retour">
+    <img src="../assets/images/a_Cute_back_arrow_icon__1.png" alt="Retour">
+  </a>
+
+
+    <!-- HERO -->
+    <header class="hero glass">
+      <div class="heroLeft">
+        <h1>🎮 Jeux Éducatifs</h1>
+        <p>Choisis un jeu et gagne des ⭐ points !</p>
+      </div>
+
+      <div class="heroRight">
+        <div class="pill">⭐ <b id="pointsValue">0</b> pts</div>
+        <div class="searchWrap">
+          <span class="sIcon">🔎</span>
+          <input id="searchInput" type="text" placeholder="Chercher un jeu..." />
+        </div>
+      </div>
+    </header>
+
+    <!-- FILTERS -->
+    <section class="filters">
+      <button class="chip active" data-filter="all" type="button">Tout</button>
+      <button class="chip" data-filter="math" type="button">Math</button>
+      <button class="chip" data-filter="lang" type="button">Français</button>
+      <button class="chip" data-filter="science" type="button">Science</button>
+      <button class="chip" data-filter="logic" type="button">Logique</button>
+      <button class="chip" data-filter="memory" type="button">Mémoire</button>
+      <button class="chip" data-filter="eco" type="button">Écolo</button>
+      <button class="chip" data-filter="creative" type="button">Créatif</button>
+    </section>
+
+    <!-- GRID -->
+    <section class="grid" id="gamesGrid">
+      <!-- inject JS -->
+    </section>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal glass">
+      <button class="closeX" id="closeModal" type="button">✕</button>
+
+      <div class="mTop">
+        <div class="mIcon">
+          <img id="mImg" src="" alt="">
+        </div>
+        <div>
+          <h3 id="mTitle">Titre</h3>
+          <p id="mDesc">Description</p>
+        </div>
+      </div>
+
+      <div class="mStats">
+        <div class="statPill">🎯 <b id="mSkill">Skill</b></div>
+        <div class="statPill">⭐ +<b id="mReward">0</b> pts</div>
+        <div class="statPill">⏱️ <b id="mTime">3</b> min</div>
+      </div>
+
+      <div class="mActions">
+        <button class="btn ghost" id="mTry" type="button">👀 Aperçu</button>
+        <button class="btn primary" id="mPlay" type="button">▶️ Jouer</button>
+      </div>
+
+      <div class="preview" id="previewBox"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ OK</div>
+
+  <script src="jeux.js"></script>
+</body>
+</html>

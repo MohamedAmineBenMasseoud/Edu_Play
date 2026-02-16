@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduPlay — Mon Univers</title>
+
+  <link rel="stylesheet" href="page2.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Fond + overlay -->
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <!-- Décos bulles -->
+  <div class="bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Header top (mini) -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">EP</div>
+      <div class="brand-text">
+        <strong>EduPlay</strong>
+        <span>Ton univers magique ✨</span>
+      </div>
+    </div>
+
+    <button class="spark-btn" id="sparkBtn" type="button" aria-label="Effet magique">
+      ✨ Magie
+    </button>
+  </header>
+
+  <!-- Carte principale -->
+  <main class="wrap">
+    <section class="hero-card">
+      <div class="hero-left">
+        <div class="badge">Niveau 1 • Débutant 🟣</div>
+
+        <h1>Salut Super Héros ! 🚀</h1>
+        <p>Choisis une aventure et gagne des étoiles ⭐</p>
+
+        <div class="quick-stats">
+          <div class="stat">
+            <span class="stat-num">12</span>
+            <span class="stat-label">Étoiles</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Missions</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">1</span>
+            <span class="stat-label">Badge</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="mascot-frame">
+          <img src="../assets/images/mascote1 (1).png" alt="Mascotte EduPlay" class="mascot" />
+          <div class="shine" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cartes actions -->
+    <section class="grid" aria-label="Choix d'activités">
+      <a class="kid-card mission" href="../missions/missions.html">
+        <div class="card-top">
+          <img src="../assets/images/mission.png" alt="" class="icon" />
+        </div>
+        <h3>Mes Missions</h3>
+        <p>Des défis simples à faire à la maison 🌱</p>
+        <div class="cta">Y aller →</div>
+      </a>
+
+      <a class="kid-card eco" href="../games/games.html">
+        <div class="card-top">
+          <img src="../assets/images/eco.png" alt="" class="icon" />
+         
+        </div>
+        <h3>Jeux Écologiques</h3>
+        <p>Joue et deviens ami de la planète ♻️</p>
+        <div class="cta">Jouer →</div>
+      </a>
+
+      <a class="kid-card reward" href="../recompence/recompence.html">
+        <div class="card-top">
+          <img src="../assets/images/reward.png" alt="" class="icon" />
+         
+        </div>
+        <h3>Mes Récompenses</h3>
+        <p>Débloque des badges et des surprises 🎁</p>
+        <div class="cta">Voir →</div>
+      </a>
+    </section>
+  </main>
+
+  <!-- Nav bottom (mobile-first, super enfant) -->
+  <nav class="bottom-nav" aria-label="Navigation">
+    <a href="../accueil/accueil.html" class="nav-item">
+      <img src="../assets/images/chatboot.png" alt="">
+      <span>Chat Bot</span>
+    </a>
+    <a href="../jeux/jeux.html" class="nav-item">
+      <img src="../assets/images/jeux.png" alt="">
+      <span>Jeux</span>
+    </a>
+    <a href="../progres/progres.html" class="nav-item">
+      <img src="../assets/images/progres.png" alt="">
+      <span>Progres</span>
+    </a>
+    <a href="../profil/profil.html" class="nav-item">
+      <img src="../assets/images/profil.png" alt="">
+      <span>Profil</span>
+    </a>
+  </nav>
+
+  <!-- Confettis container -->
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="page2.js"></script>
+</body>
+</html>

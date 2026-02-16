@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduPlay — Profil</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="profil.css" />
+</head>
+
+<body>
+  <!-- Clouds -->
+  <div class="bgClouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- Décors (images à générer) -->
+  <div class="bgDecors" aria-hidden="true">
+    <img class="decor d1" style="--rot:-10deg" src="images/decor-star.png" alt="">
+    <img class="decor d2" style="--rot:12deg" src="images/decor-sparkle.png" alt="">
+    <img class="decor d3" style="--rot:8deg" src="images/decor-leaf.png" alt="">
+    <img class="decor d4" style="--rot:-8deg" src="images/decor-heart.png" alt="">
+    <img class="decor d5" style="--rot:6deg" src="images/decor-gem.png" alt="">
+  </div>
+
+  <div class="page">
+
+  <a href="../page2/page2.html" class="back-btn" aria-label="Retour">
+    <img src="../assets/images/a_Cute_back_arrow_icon__1.png" alt="Retour">
+  </a>
+
+    <!-- HEADER -->
+    <header class="profileHeader glass">
+      <div class="phLeft">
+        <div class="avatarWrap">
+          <img id="avatarImg" src="../assets/images/mascote.png" alt="Avatar" />
+          <button class="miniBtn" id="changeAvatarBtn" type="button" title="Changer avatar">✨</button>
+        </div>
+
+        <div class="phText">
+          <h1><span data-i18n="profileTitle">Mon Profil</span> 👤</h1>
+          <p data-i18n="profileSubtitle">Change ton avatar, ton nom et la langue de l’application !</p>
+        </div>
+      </div>
+
+      <div class="phRight">
+        <div class="pointsPill" aria-live="polite">
+          ⭐ <b id="pointsValue">0</b> <span data-i18n="points">points</span>
+        </div>
+        <div class="levelPill" id="levelPill">🌱 <span data-i18n="level">Niveau</span> : <b id="levelName">Apprenti</b></div>
+      </div>
+    </header>
+
+    <!-- GRID -->
+    <main class="grid">
+      <!-- Carte identité -->
+      <section class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">🧒</div>
+          <div>
+            <h2 data-i18n="kidInfoTitle">Mes infos</h2>
+            <p data-i18n="kidInfoSub">Ton prénom et ton âge</p>
+          </div>
+        </div>
+
+        <div class="formRow">
+          <label for="kidName" data-i18n="labelName">Prénom</label>
+          <input id="kidName" type="text" maxlength="18" placeholder="Ex: Lina" />
+        </div>
+
+        <div class="formRow">
+          <label for="kidAge" data-i18n="labelAge">Âge</label>
+          <select id="kidAge">
+            <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+            <option value="8">8</option><option value="9">9</option><option value="10">10</option>
+            <option value="11">11</option><option value="12">12</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="saveProfileBtn" type="button">💾 <span data-i18n="save">Sauvegarder</span></button>
+          <button class="btn ghost" id="resetProfileBtn" type="button">🔄 <span data-i18n="reset">Réinitialiser</span></button>
+        </div>
+      </section>
+
+      <!-- Carte langue -->
+      <section class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">🌍</div>
+          <div>
+            <h2 data-i18n="languageTitle">Langue</h2>
+            <p data-i18n="languageSub">Choisis la langue de l’application</p>
+          </div>
+        </div>
+
+        <div class="languageList" role="radiogroup" aria-label="Langue">
+          <button class="langBtn" data-lang="fr" type="button">
+            <span class="flag">🇫🇷</span>
+            <span class="langName">Français</span>
+            <span class="check">✅</span>
+          </button>
+          <button class="langBtn" data-lang="en" type="button">
+            <span class="flag">🇬🇧</span>
+            <span class="langName">English</span>
+            <span class="check">✅</span>
+          </button>
+          <button class="langBtn" data-lang="es" type="button">
+            <span class="flag">🇪🇸</span>
+            <span class="langName">Español</span>
+            <span class="check">✅</span>
+          </button>
+          <button class="langBtn" data-lang="ar" type="button">
+            <span class="flag">🇲🇦</span>
+            <span class="langName">العربية</span>
+            <span class="check">✅</span>
+          </button>
+        </div>
+
+        <div class="note" data-i18n="languageNote">
+          Astuce : tu peux changer la langue quand tu veux !
+        </div>
+      </section>
+
+      <!-- Carte avatar -->
+      <section class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">🦊</div>
+          <div>
+            <h2 data-i18n="avatarTitle">Avatar</h2>
+            <p data-i18n="avatarSub">Choisis ton personnage préféré</p>
+          </div>
+        </div>
+
+        <div class="avatarGrid" id="avatarGrid">
+          <button class="avatarChoice" data-avatar="avatar-fox.png" type="button">
+            <img src="images/avatar-fox.png" alt="Renard" />
+            <span data-i18n="fox">Renard</span>
+          </button>
+          <button class="avatarChoice" data-avatar="avatar-panda.png" type="button">
+            <img src="images/avatar-panda.png" alt="Panda" />
+            <span data-i18n="panda">Panda</span>
+          </button>
+          <button class="avatarChoice" data-avatar="avatar-owl.png" type="button">
+            <img src="images/avatar-owl.png" alt="Hibou" />
+            <span data-i18n="owl">Hibou</span>
+          </button>
+          <button class="avatarChoice" data-avatar="avatar-turtle.png" type="button">
+            <img src="images/avatar-turtle.png" alt="Tortue" />
+            <span data-i18n="turtle">Tortue</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Carte sécurité parent -->
+      <section class="card glass">
+        <div class="cardHead">
+          <div class="iconBox">👪</div>
+          <div>
+            <h2 data-i18n="parentTitle">Espace parent</h2>
+            <p data-i18n="parentSub">Pour les grands seulement</p>
+          </div>
+        </div>
+
+        <div class="parentBox">
+          <div class="parentHint" data-i18n="parentHint">
+            Tape le code parent pour changer les réglages importants.
+          </div>
+
+          <div class="parentRow">
+            <input id="parentCode" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+            <button class="btn primary" id="parentOpenBtn" type="button">
+              🔒 <span data-i18n="open">Ouvrir</span>
+            </button>
+          </div>
+
+          <div class="parentMini" id="parentResult"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ OK</div>
+
+  <!-- Modal parent -->
+  <div class="modalOverlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal">
+      <button class="closeX" id="closeModal" type="button">✕</button>
+
+      <h3 data-i18n="parentPanelTitle">Réglages Parents</h3>
+      <p data-i18n="parentPanelSub">Ici tu peux gérer des options importantes.</p>
+
+      <div class="parentOptions">
+        <label class="switchRow">
+          <span>🔊 <span data-i18n="sounds">Sons</span></span>
+          <input type="checkbox" id="optSounds" checked />
+        </label>
+
+        <label class="switchRow">
+          <span>⏱️ <span data-i18n="timeLimit">Limite de temps</span></span>
+          <select id="optTime">
+            <option value="0" data-i18n="noLimit">Pas de limite</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="modalActions">
+        <button class="btn ghost" id="modalCancel" type="button"><span data-i18n="close">Fermer</span></button>
+        <button class="btn primary" id="modalSave" type="button">💾 <span data-i18n="save">Sauvegarder</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="profil.js"></script>
+</body>
+</html>

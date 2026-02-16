@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mes Missions</title>
+
+  <link rel="stylesheet" href="missions.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <a href="../page2/page2.html" class="back-btn" aria-label="Retour">
+    <img src="../assets/images/a_Cute_back_arrow_icon__1.png" alt="Retour">
+  </a>
+
+  <main class="container">
+    <header class="top">
+      <img src="../assets/images/mascote.png" class="mascot" alt="Mascotte">
+      <div class="title">
+        <h1>Mes Super Missions ⭐</h1>
+        <p>Fais des actions géniales et gagne des étoiles !</p>
+      </div>
+    </header>
+
+    <!-- Progress -->
+    <section class="progress-card" aria-label="Progression">
+      <div class="progress-head">
+        <strong>Progression</strong>
+        <span id="progressText">0%</span>
+      </div>
+
+      <div class="progress-box" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="spark" aria-hidden="true"></div>
+      </div>
+
+      <div class="stars">
+        <span class="star" id="s1">⭐</span>
+        <span class="star" id="s2">⭐</span>
+        <span class="star" id="s3">⭐</span>
+        <span class="star" id="s4">⭐</span>
+        <span class="star" id="s5">⭐</span>
+      </div>
+    </section>
+
+    <!-- Missions -->
+    <section class="missions" aria-label="Liste des missions">
+      <article class="mission-card" data-done="false">
+        <div class="mission-left">
+          <div class="icon-wrap">
+            <img src="../assets/images/mission1.png" class="mission-icon" alt="">
+          </div>
+          <div class="mission-info">
+            <h3>Arroser une plante 🌱</h3>
+            <p>Donne de l’eau à une plante à la maison.</p>
+          </div>
+        </div>
+        <button class="start-btn">Commencer</button>
+      </article>
+
+      <article class="mission-card" data-done="false">
+        <div class="mission-left">
+          <div class="icon-wrap">
+            <img src="../assets/images/mission2.png" class="mission-icon" alt="">
+          </div>
+          <div class="mission-info">
+            <h3>Ramasser un papier ♻️</h3>
+            <p>Garde ton environnement propre.</p>
+          </div>
+        </div>
+        <button class="start-btn">Commencer</button>
+      </article>
+
+      <article class="mission-card" data-done="false">
+        <div class="mission-left">
+          <div class="icon-wrap">
+            <img src="../assets/images/mission3.png" class="mission-icon" alt="">
+          </div>
+          <div class="mission-info">
+            <h3>Éteindre la lumière 💡</h3>
+            <p>Économise l’énergie comme un héros !</p>
+          </div>
+        </div>
+        <button class="start-btn">Commencer</button>
+      </article>
+    </section>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </main>
+
+  <script src="missions.js"></script>
+</body>
+</html>
